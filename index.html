@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coze 智能体测试页面</title>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Coze 智能体测试页面</h1>
+        </div>
+    </div>
+ 
+    <script>
+        // 加载JWT生成库并初始化Coze智能体，替换你的配置后，加到网页的js里
+(function() {
+    // 配置参数（替换为你的实际信息）
+    const COZE_CONFIG = {
+        botId: '7610774062944075786',  //智能体 ID
+        appId: '1147296459190',//OAuth ID
+        publicKey: 'S6NNoBkCbREIHPmxPw1-KJ3zjs80KT3hgI62B-Z5xJg', //OAuth 公钥
+        privateKey:`-----BEGIN PRIVATE KEY-----
+MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCR/Ud2Qc18q2Bx
+POM5B7lTs9Hnz3DUQk6SVVRenJPyGgJSnc3jcbQics+J+OwaGETyOYjl5zQxOnrW
+p3av6RzjY869X1vn7Fx3w52sEHTweYQJcPKcEO/iGj2U4qYOuGneB2XOaHJ8p2sF
+lxz/llxlYzK8xrSYgu6HiQNas8piqF4SHOt042aumn3m3eNdyWmnFSE+M/TPqIFW
+2F1SpgkMtNoUOJL1/ELp1vQi33tmDSJKNjwGRBCWO8g2lXepaGREc7W6VBmRE158
+/p4qePkyNdvN1I7FHXFayM8AfPhfSr4Q4KLNsWm+gkh9Mbc2mA/LuI+dLjMSP/3c
+xfaVrmtTAgMBAAECggEABYrtNj/9uKVoQV32obxGVmqcWV9Wp4IA9uAgfOfkjt7B
+hp6qw3jjEu+/xQhBxosNvkVeI9E1+d+zhdTQovfulD+LPBHG+bScNu8JXHZsSiw2
+GoZ135dqoO+U6PZiwZ2EzEME1xcmFmkXNulSCe4mgeVU3TZaHI3UCpDlvLRyYAtG
+IN3wTabjaUOoHYMnHnNVqb39yx+o+Gc/oQYQqvRCLVjlxAc1JrwmihLtx7gSj3VR
+N/G0AZmzBczYqFHt6GxIoJHe7AiCKSVRXZQJN8VUq49fSYLXUFkBdlwE7aBdSMa7
+ReiJ+kbyPTpLc/rNX8VHQQmr9qrPMFtJ8T/f2vXbOQKBgQDDRr12jARM7/q+WqGA
+KnHZ9Xqmj230vcr0tK3tHLPwRg2HiVKhu9N1FoGhXztFb+wvQXltGGS9wgvmcjoz
+hsItJaAqbHIz6u+Ay5Fryf+sZnPAk2EeXv3DrF7bJqtpcvItt1dMKjGeYyqel47Q
+lDCRph/ZigFiSM+PJVrHDCJqdwKBgQC/YvptEhvg/29aWknHraWehZ/ghxMdGPux
+BubVQ1QSUG4rCsmr42ALwpjaExBQmGmZahiRGtfUw15Ri6BxjdDYkCJtamDrlxcT
+fguZkgdhfLeWKwaFku2szNGHXRIOYlAfRjvglgdtQqLYGwc9Xqiy+hqn14ESuDAE
+ElOiej8hBQKBgBVK31nPxqBFAohDBZ0eA7AKbkc/GHQ5RaoNEXHrUUt/t/XxaUst
+Wc9IlvXrlmDp5Uz5zK2ynTl7sSR9jA8WQJH/qkk17fXvRhI7IC4qpnA7858p8ssG
+/JCbePRYcRRcbj/B4Aj0CNkGYx1L1Uy0+97FyG9F9wSqf8dSAWX20sHdAoGALvAO
+bPuY/MiIvccQ+zjaOpOZD07xYByFdfg0Wq9ligxRyJqftVlRb/Ds3eb5BFss4uRD
+XCsSLeswUZ2F3vOh+cr3to/1bzIiBbTPEX3f84fL2rd4pP/Q7KVa6fDogcCY1+K4
+wq7o6WIDYC7YyrNRenueV/WhgT7M/+KiwmFq5CUCgYEAq4a20gKl0dSu4zlH+AgP
+VQn9+Ly0C85OxXkr72IAsN02NMlgSfPGlu9cjEshTsHvzMjDN7hpJVITMpGiL3Mq
+alTaV/BdG1cYwmCFNPRNUewt4TLDV30VaTopQie3AFMOfhnNgmknPU7UHbY/4OWI
+n/xlC9CNKOuBYl3C60lESow=
+-----END PRIVATE KEY-----` //OAuth 私钥，全复制进来
+    };
+ 
+    // 加载JWT库
+    function loadJwtLibrary() {
+        return new Promise((resolve, reject) => {
+            // 检查是否加载成功
+            if (window.KJUR && window.KJUR.jws && window.KJUR.jws.JWS) {
+                resolve();
+                return;
+            }
+            const script = document.createElement('script');
+            script.src = 'https://cdnjs.cloudflare.com/ajax/libs/jsrsasign/8.0.20/jsrsasign-all-min.js';
+            script.type = 'text/javascript';
+            script.crossOrigin = 'anonymous'; // 处理跨域问题
+ 
+            // 加载成功回调
+            script.onload = () => {
+                // 验证库是否正确加载
+                if (window.KJUR && window.KJUR.jws && window.KJUR.jws.JWS) {
+                    resolve();
+                } else {
+                    reject(new Error('JWT库加载但未正确初始化'));
+                }
+            };
+            
+            // 加载失败回调
+            script.onerror = () => {
+                reject(new Error(`JWT库加载失败，请检查链接: ${script.src}`));
+            };
+ 
+            document.head.appendChild(script);
+        });
+    }
+ 
+    // 生成符合Coze要求的JWT
+    function generateCozeJwt(userUid) {
+        const header = {
+            alg: 'RS256',
+            typ: 'JWT',
+            kid: COZE_CONFIG.publicKey
+        };
+        const currentTime = Math.floor(Date.now() / 1000);
+        const payload = {
+            iss: COZE_CONFIG.appId,
+            aud: "api.coze.cn",
+            jti: Math.random().toString(36).substr(2, 32) + Date.now(),
+            iat: currentTime,
+            exp: currentTime + 3600,
+            session_name: userUid
+        };
+        const formattedPublicKey = COZE_CONFIG.privateKey;
+        return window.KJUR.jws.JWS.sign(
+            header.alg,
+            JSON.stringify(header),
+            JSON.stringify(payload),
+            formattedPublicKey
+        );
+    }
+    // 获得Token并创建Coze智能体界面
+    async function getAccessToken(jwt) {
+        try {
+            const response = await fetch("https://api.coze.cn/api/permission/oauth2/token", {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${jwt}`
+                },
+                body: JSON.stringify({
+                    grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer',
+                    duration_seconds: 900
+                })
+            });
+            if (!response.ok) {
+                throw new Error(`获取token失败，HTTP状态码: ${response.status}`);
+            }
+ 
+            const data = await response.json();
+            new CozeWebSDK.WebChatClient({
+            config: {
+                bot_id: COZE_CONFIG.botId
+            },
+            componentProps: {
+                title: 'Coze AI助手'
+            },
+            auth: {
+                type: 'token',
+                token: data.access_token,
+                onRefreshToken: () => data.access_token
+            }
+        });
+        } catch (error) {
+            throw new Error(`获取Access Token失败: ${error.message}`);
+        }
+    }
+ 
+    // 获取用户唯一标识
+    function getUserUid() {
+        // 从本地存储获取登录用户ID
+        const loggedUserId = localStorage.getItem('website_user_id');
+        if (loggedUserId) return loggedUserId;
+ 
+        // 生成临时访客ID
+        let visitorId = localStorage.getItem('coze_visitor_id');
+        if (!visitorId) {
+            visitorId = `visitor_${Date.now()}_${Math.random().toString(36).slice(-6)}`;
+            localStorage.setItem('coze_visitor_id', visitorId);
+        }
+        return visitorId;
+    }
+ 
+    // 初始化Coze聊天
+    function initCozeChat() {
+        if (!window.CozeWebSDK || !window.CozeWebSDK.WebChatClient) {
+            console.error('Coze SDK未加载');
+            return;
+        }
+ 
+        const userUid = getUserUid();
+        const jwtToken = generateCozeJwt(userUid);
+        getAccessToken(jwtToken);
+        
+    }
+ 
+    // 加载Coze SDK
+    function loadCozeSdk() {
+        const script = document.createElement('script');
+        script.src = "https://lf-cdn.coze.cn/obj/unpkg/flow-platform/chat-app-sdk/1.2.0-beta.10/libs/cn/index.js";
+        script.onload = initCozeChat;
+        script.onerror = () => console.error(`Coze SDK加载失败: ${COZE_CONFIG.sdkSrc}`);
+        document.head.appendChild(script);
+    }
+ 
+    // 初始化流程
+    async function init() {
+        try {
+            await loadJwtLibrary();
+            loadCozeSdk();
+        } catch (error) {
+            console.error('初始化失败:', error.message);
+        }
+    }
+ 
+    // 页面加载完成后初始化
+    if (document.readyState === 'complete') {
+        init();
+    } else {
+        window.addEventListener('load', init);
+    }
+})();
+    </script>
+</body>
+</html>
